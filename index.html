@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tórrez Blendz | Barbería en Madison, Wisconsin</title>
+  <meta name="description" content="Fades, tapers y cortes clásicos en Madison, Wisconsin. Haz tu cita por mensaje: 608-217-6090.">
+  <meta name="theme-color" content="#4A4946">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700&family=Roboto+Condensed:wght@300&family=Share+Tech+Mono&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Los textos están en js/data.js. data-t dice cuál va en cada lugar. -->
+
+  <!-- 1. Franja y encabezado -->
+  <p class="strip" id="status"></p>
+  <header class="header">
+    <a class="brand" href="#top">TÓRREZ BLENDZ</a>
+    <nav class="menu" data-t-label="menu">
+      <a href="#fades" data-t="navFades"></a>
+      <a href="#precios" data-t="navPrices"></a>
+      <a href="#cortes" data-t="navCuts"></a>
+      <a href="#horario" data-t="navHours"></a>
+    </nav>
+    <button class="lang" id="lang" type="button"></button>
+    <a class="book" href="#cita" data-t="navBook"></a>
+  </header>
+
+  <main id="top">
+    <!-- 2. Portada. Foto: img/portada.jpg, horizontal 3:2 -->
+    <!-- Foto temporal oscura: hero-dark pone el texto claro. Con la foto sobre kraft, quita hero-dark. -->
+    <section class="hero hero-dark">
+      <img src="img/portada.jpg" alt="" onerror="this.remove()">
+      <div class="hero-text">
+        <h1>TÓRREZ BLENDZ</h1>
+        <p data-t="heroSub"></p>
+        <a class="button" href="#cita" data-t="heroButton"></a>
+      </div>
+    </section>
+
+    <!-- 3. Selector de fade y barba -->
+    <section class="picker" id="fades">
+      <div class="picker-head">
+        <!-- Las imágenes van encimadas y solo se ve la elegida. main.js agrega las de barba. -->
+        <div class="fade-view" id="fade-view" aria-hidden="true">
+          <img src="img/fade-taper.jpg" data-look="taper" alt="" width="880" height="984">
+          <img src="img/fade-low.jpg" data-look="low" alt="" width="880" height="984">
+          <img src="img/fade-mid.jpg" data-look="mid" alt="" width="880" height="984">
+          <img src="img/fade-high.jpg" data-look="high" alt="" width="880" height="984">
+        </div>
+      </div>
+      <form class="picker-form" id="picker">
+        <fieldset>
+          <legend><h2 data-t="fadeTitle"></h2></legend>
+          <div class="options" id="fade-options"></div>
+        </fieldset>
+        <fieldset>
+          <legend><h2 data-t="beardTitle"></h2></legend>
+          <div class="options" id="beard-options"></div>
+        </fieldset>
+        <a class="button" id="fade-book" href="#cita" data-t="fadeButton"></a>
+      </form>
+    </section>
+
+    <!-- 4. Precios -->
+    <section class="split" id="precios">
+      <div class="split-title">
+        <h2 data-t="pricesTitle"></h2>
+        <p class="price-big" id="price-big" aria-hidden="true"><span></span><b></b></p>
+      </div>
+      <ul class="rows" id="prices"></ul>
+    </section>
+
+    <!-- 5. Cortes. Fotos verticales 4:5 en img/. Al guardarlas con estos nombres, aparecen solas. -->
+    <section id="cortes">
+      <div class="title-bar">
+        <h2 data-t="cutsTitle"></h2>
+        <p data-t="cutsSub"></p>
+      </div>
+      <div class="cuts">
+        <figure>
+          <div class="photo"><img src="img/fade.jpg" alt="" onerror="this.remove()"></div>
+          <figcaption data-t="cutFade"></figcaption>
+        </figure>
+        <figure>
+          <div class="photo"><img src="img/taper.jpg" alt="" onerror="this.remove()"></div>
+          <figcaption data-t="cutTaper"></figcaption>
+        </figure>
+        <figure>
+          <div class="photo"><img src="img/barba.jpg" alt="" onerror="this.remove()"></div>
+          <figcaption data-t="cutBeard"></figcaption>
+        </figure>
+        <figure>
+          <div class="photo"><img src="img/lineup.jpg" alt="" onerror="this.remove()"></div>
+          <figcaption data-t="cutLineup"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 6. Horario -->
+    <section class="split" id="horario">
+      <div class="split-title"><h2 data-t="hoursTitle"></h2>
+        <div class="next-open">
+          <p id="next-label"></p>
+          <p class="next-big"><span id="next-day"></span> <span id="next-time"></span></p>
+          <a class="button" id="next-book" href="#cita" data-t="nextButton"></a>
+        </div>
+      </div>
+      <ul class="rows" id="hours"></ul>
+    </section>
+
+    <!-- 7. Cita -->
+    <section class="booking" id="cita">
+      <div class="booking-intro">
+        <h2 data-t="labelTitle"></h2>
+        <p data-t="labelSub"></p>
+      </div>
+      <form class="label" id="label" novalidate>
+        <div class="label-service">
+          <label for="service" data-t="fieldService"></label>
+          <select id="service"></select>
+        </div>
+        <div class="label-row">
+          <label for="beard" data-t="fieldBeard"></label>
+          <select id="beard"></select>
+        </div>
+        <div class="label-row">
+          <label for="client" data-t="fieldClient"></label>
+          <input id="client" type="text" autocomplete="given-name" maxlength="40" aria-describedby="client-error">
+        </div>
+        <p class="error" id="client-error" role="alert"></p>
+        <div class="label-row">
+          <span id="day-label" data-t="fieldDay"></span>
+          <button id="day" type="button" aria-labelledby="day-label day" aria-expanded="false" aria-controls="calendar" aria-describedby="day-error"></button>
+        </div>
+        <div class="calendar" id="calendar" hidden>
+          <div class="cal-head">
+            <button type="button" id="cal-prev"></button>
+            <p id="cal-title" aria-live="polite"></p>
+            <button type="button" id="cal-next"></button>
+          </div>
+          <div class="cal-grid" id="cal-week" aria-hidden="true"></div>
+          <div class="cal-grid" id="cal-days"></div>
+        </div>
+        <p class="error" id="day-error" role="alert"></p>
+        <div class="label-row">
+          <label for="time" data-t="fieldTime"></label>
+          <select id="time"></select>
+        </div>
+        <div class="label-row">
+          <span data-t="fieldPrice"></span>
+          <output id="price" for="service beard"></output>
+        </div>
+        <div class="label-row">
+          <span data-t="fieldBarber"></span>
+          <span id="barber"></span>
+        </div>
+        <p class="message" id="message"></p>
+        <div class="label-buttons">
+          <button class="button" id="send" type="submit" data-t="send"></button>
+          <button class="button button-light" id="copy" type="button" data-t="copy"></button>
+        </div>
+        <p class="hint" id="hint" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-cols">
+      <nav class="foot-menu" data-t-label="menu">
+        <h2 data-t="menu"></h2>
+        <a href="#fades" data-t="navFades"></a>
+        <a href="#precios" data-t="navPrices"></a>
+        <a href="#cortes" data-t="navCuts"></a>
+        <a href="#horario" data-t="navHours"></a>
+      </nav>
+      <div class="foot-contact">
+        <h2 data-t="footContact"></h2>
+        <a id="email"></a>
+        <a id="instagram" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <div class="foot-hours">
+        <h2 data-t="navHours"></h2>
+        <dl id="foot-hours"></dl>
+      </div>
+      <div class="foot-book">
+        <h2 data-t="navBook"></h2>
+        <a class="phone" id="phone"></a>
+        <p data-t="address"></p>
+        <a class="button" href="#cita" data-t="heroButton"></a>
+      </div>
+    </div>
+    <div class="foot-end">
+      <span id="copyright"></span>
+      <a id="instagram-icon" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Solo en celular: sale en precios, cortes y horario -->
+  <a class="book-bar" id="book-bar" href="#cita" data-t="heroButton" hidden></a>
+
+  <noscript><p class="strip">Citas / Book: <a href="tel:+16082176090">608-217-6090</a></p></noscript>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
