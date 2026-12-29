@@ -338,7 +338,8 @@ function render() {
   document.querySelectorAll("[data-t-label]").forEach((el) => {
     el.setAttribute("aria-label", t(el.dataset.tLabel));
   });
-  $("lang").textContent = lang === "es" ? "English" : "Español";
+  $("lang").textContent = lang === "es" ? "EN" : "ES";
+  $("lang").setAttribute("aria-label", lang === "es" ? "English" : "Español");
   $("lang").lang = lang === "es" ? "en" : "es";
   document.querySelectorAll(".cuts figure").forEach((fig) => {
     const img = fig.querySelector("img");
@@ -466,7 +467,7 @@ const watcher = new IntersectionObserver((entries) => {
   entries.forEach((e) => (e.isIntersecting ? covered.add(e.target) : covered.delete(e.target)));
   $("book-bar").hidden = covered.size > 0;
 });
-document.querySelectorAll(".header, .hero, #fades, #cita, .footer").forEach((el) => watcher.observe(el));
+document.querySelectorAll(".header, .hero, #fades, .next-open, #cita, .footer").forEach((el) => watcher.observe(el));
 
 render();
 showLook();
