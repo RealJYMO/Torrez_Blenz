@@ -75,6 +75,7 @@ El sitio no guarda datos ni sabe qué horas están ocupadas. En una computadora 
 - [ ] Confirmar con Marvin qué barbas hace y cuánto cobra
 - [ ] Probar en un iPhone y un Android: idioma, mensaje, copiar y llamada
 - [ ] Enseñárselo a Marvin y corregir
+- [ ] Quitar la línea `noindex` de `index.html`, para que salga en Google
 - [ ] Subirlo a Cloudflare Pages y conectar el dominio
 
 ## Contacto
