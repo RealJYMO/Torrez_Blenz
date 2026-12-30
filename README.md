@@ -41,7 +41,7 @@ Guarda las nuevas en `img/` con el mismo nombre y reemplaza las anteriores. Cada
 | `corte-mid.jpg` | vertical 4:5 | Foto de Marvin |
 | `corte-high.jpg` | vertical 4:5 | Foto de Marvin |
 
-- Toma los cortes de perfil, con el mismo fondo. Recórtalos para que las cabezas queden del mismo tamaño y a la misma altura.
+- Toma los cortes de perfil, mirando a la derecha y con el mismo fondo. `corte-clasico.jpg` y `corte-mid.jpg` están volteadas para que todos miren al mismo lado. Recórtalos para que las cabezas queden del mismo tamaño y a la misma altura.
 - Si la portada nueva es clara o sobre kraft, borra `hero-dark` en `index.html` para que el texto vuelva a negro.
 - Pide permiso a cada cliente que salga. Si es menor, a su papá o mamá.
 
