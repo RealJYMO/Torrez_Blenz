@@ -73,7 +73,9 @@ El sitio no guarda datos ni sabe qué horas están ocupadas. En una computadora 
 - [ ] Cambiar las cinco fotos por fotos propias
 - [ ] Confirmar las horas reales de viernes y sábado (ahora dice "todo el día")
 - [ ] Confirmar con Marvin qué barbas hace y cuánto cobra
-- [ ] Probar en un iPhone y un Android: idioma, mensaje, copiar y llamada
+- [x] Mensaje en Android: abre la app, también desde Instagram
+- [ ] Probar en Android: idioma, copiar y llamada
+- [ ] Probar en un iPhone: idioma, mensaje, copiar y llamada
 - [ ] Enseñárselo a Marvin y corregir
 - [ ] Quitar la línea `noindex` de `index.html`, para que salga en Google
 - [ ] Subirlo a Cloudflare Pages y conectar el dominio
