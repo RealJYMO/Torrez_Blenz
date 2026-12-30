@@ -9,15 +9,17 @@ const SITE = {
 
   // price en dólares; null = "pregunta el precio".
   // El número del nombre (FADE $25) sale de aquí, así que cambia solo.
+  // withBeard es el precio del corte y la barba juntos. Sin withBeard, se suman.
   prices: [
-    { id: "fade",    price: 25,   en: "FADE",    es: "FADE" },
-    { id: "taper",   price: 25,   en: "TAPER",   es: "TAPER" },
-    { id: "classic", price: 25,   en: "CLASSIC", es: "CLÁSICO" },
+    { id: "fade",    price: 25, withBeard: 35, en: "FADE",    es: "FADE" },
+    { id: "taper",   price: 25, withBeard: 35, en: "TAPER",   es: "TAPER" },
+    { id: "classic", price: 25, withBeard: 35, en: "CLASSIC", es: "CLÁSICO" },
     { id: "kids",    price: 15,   en: "KIDS",    es: "NIÑOS",
       noteEn: "under 15 years old", noteEs: "menores de 15 años" },
     { id: "lineup",  price: 5,    en: "LINE UP",  es: "LINE UP" },
     { id: "brows",   price: 5,    en: "EYEBROWS", es: "CEJAS" },
-    { id: "beard",   price: null, en: "BEARD",    es: "BARBA" },
+    { id: "beard",   price: 15,   en: "BEARD",    es: "BARBA",
+      noteEn: "with a haircut $35", noteEs: "con corte $35" },
   ],
 
   // Lista de la etiqueta. priceId dice qué precio de arriba le toca.
@@ -52,8 +54,8 @@ const SITE = {
     { en: "Tuesday",   es: "Martes",    time: null },
     { en: "Wednesday", es: "Miércoles", time: ["14:30", "21:00"] },
     { en: "Thursday",  es: "Jueves",    time: ["14:30", "21:00"] },
-    { en: "Friday",    es: "Viernes",   time: "all" },
-    { en: "Saturday",  es: "Sábado",    time: "all" },
+    { en: "Friday",    es: "Viernes",   time: ["09:00", "19:30"] },
+    { en: "Saturday",  es: "Sábado",    time: ["09:00", "19:30"] },
     { en: "Sunday",    es: "Domingo",   time: null },
   ],
 
@@ -85,7 +87,7 @@ const SITE = {
       plusBeard: "{price} + beard: ask for the price",
       cutsTitle: "CUTS",
       cutsSub: "done by hand, one at a time…",
-      cutFade: "Fade", cutTaper: "Taper", cutBeard: "Beard", cutLineup: "Line up",
+      cutClassic: "Classic cut", cutLow: "Low fade", cutMid: "Mid fade", cutHigh: "High fade",
       openNow: "open now", nextOpen: "next open day", today: "Today", until: "until {time}",
       nextButton: "Book this day",
       hoursTitle: "HOURS", allDay: "all day", closed: "closed",
@@ -132,7 +134,7 @@ const SITE = {
       plusBeard: "{price} + barba: pregunta el precio",
       cutsTitle: "CORTES",
       cutsSub: "hechos a mano, uno por uno…",
-      cutFade: "Fade", cutTaper: "Taper", cutBeard: "Barba", cutLineup: "Line up",
+      cutClassic: "Corte clásico", cutLow: "Low fade", cutMid: "Mid fade", cutHigh: "High fade",
       openNow: "abierto ahora", nextOpen: "próximo día abierto", today: "Hoy", until: "hasta las {time}",
       nextButton: "Quiero este día",
       hoursTitle: "HORARIO", allDay: "todo el día", closed: "cerrado",

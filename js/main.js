@@ -242,15 +242,16 @@ function updateLabel() {
   $("beard").disabled = isKids;
 
   const extra = SITE.beards.find((b) => b.id === $("beard").value);
-  const priceOf = (id) => SITE.prices.find((p) => p.id === id).price;
-  const price = priceOf(service.priceId);
-  const beardPrice = priceOf("beard");
+  const findPrice = (id) => SITE.prices.find((p) => p.id === id);
+  const { price, withBeard } = findPrice(service.priceId);
+  const beardPrice = findPrice("beard").price;
   const hasBeard = extra.id !== "none";
   const onlyBeard = service.id === "beard";
 
   let priceText = price === null ? t("askPrice") : `$${price}`;
   if (hasBeard && !onlyBeard && price !== null) {
-    priceText = beardPrice === null ? fill(t("plusBeard"), { price: "$" + price }) : `$${price + beardPrice}`;
+    if (withBeard) priceText = `$${withBeard}`;
+    else priceText = beardPrice === null ? fill(t("plusBeard"), { price: "$" + price }) : `$${price + beardPrice}`;
   }
   $("price").textContent = priceText;
 

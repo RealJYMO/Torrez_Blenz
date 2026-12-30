@@ -2,7 +2,7 @@
 
 Sitio de una sola página para la barbería Tórrez Blendz, en inglés y español. El cliente llena una etiqueta y su cita sale como mensaje de texto.
 
-> **No publicar todavía.** Las fotos son temporales y no muestran cortes de la barbería. Primero hay que cambiarlas por fotos propias.
+> **No publicar todavía.** Falta la foto propia de la portada.
 
 ## Ver el sitio
 
@@ -31,17 +31,17 @@ Si cambias el teléfono, cámbialo también en `index.html`: sale en la descripc
 
 ## Cambiar las fotos
 
-Guarda las nuevas en `img/` con el mismo nombre y reemplaza las temporales. Cada una debe pesar menos de 300 KB.
+Guarda las nuevas en `img/` con el mismo nombre y reemplaza las anteriores. Cada una debe pesar menos de 300 KB.
 
-| Archivo | Formato | Foto temporal |
+| Archivo | Formato | Qué es |
 |---|---|---|
-| `portada.jpg` | horizontal 3:2 | [Pexels 8552626](https://www.pexels.com/photo/close-up-shot-of-barbershop-tools-8552626/) |
-| `fade.jpg` | vertical 4:5 | [Pexels 7781852](https://www.pexels.com/photo/man-in-black-barber-cape-7781852/) |
-| `taper.jpg` | vertical 4:5 | [Pexels 7447147](https://www.pexels.com/photo/photo-of-a-man-getting-a-haircut-7447147/) |
-| `barba.jpg` | vertical 4:5 | [Pexels 6878189](https://www.pexels.com/photo/portrait-of-a-bearded-man-6878189/) |
-| `lineup.jpg` | vertical 4:5 | [Pexels 12706272](https://www.pexels.com/photo/man-at-barber-shop-12706272/) |
+| `portada.jpg` | horizontal 3:2 | Temporal: [Pexels 8552626](https://www.pexels.com/photo/close-up-shot-of-barbershop-tools-8552626/) |
+| `corte-clasico.jpg` | vertical 4:5 | Foto de Marvin |
+| `corte-low.jpg` | vertical 4:5 | Foto de Marvin |
+| `corte-mid.jpg` | vertical 4:5 | Foto de Marvin |
+| `corte-high.jpg` | vertical 4:5 | Foto de Marvin |
 
-- Toma los cortes de perfil, mirando a la derecha y con la oreja al centro.
+- Toma los cortes de perfil, con el mismo fondo. Recórtalos para que las cabezas queden del mismo tamaño y a la misma altura.
 - Si la portada nueva es clara o sobre kraft, borra `hero-dark` en `index.html` para que el texto vuelva a negro.
 - Pide permiso a cada cliente que salga. Si es menor, a su papá o mamá.
 
@@ -58,9 +58,9 @@ Cada fade con barba es una imagen aparte, del mismo maniquí y tamaño. Guárdal
 - Fade: `taper`, `low`, `mid` o `high`
 - Barba: `corta`, `fade`, `llena` o `candado`
 
-Ya están las 16. Si falta una, el selector muestra ese fade sin barba. `barba.jpg` es otra cosa: la foto de la sección de cortes.
+Ya están las 16. Si falta una, el selector muestra ese fade sin barba.
 
-Si pones un precio de barba en `js/data.js`, la etiqueta lo suma al del corte.
+La barba sola cuesta $15 y con corte $35. El precio junto es `withBeard`, en `js/data.js`. Si lo cambias, cambia también la nota de `beard` (`noteEn` y `noteEs`).
 
 ## Cómo funcionan las citas
 
@@ -70,9 +70,11 @@ El sitio no guarda datos ni sabe qué horas están ocupadas. En una computadora 
 
 ## Antes de publicar
 
-- [ ] Cambiar las cinco fotos por fotos propias
-- [ ] Confirmar las horas reales de viernes y sábado (ahora dice "todo el día")
-- [ ] Confirmar con Marvin qué barbas hace y cuánto cobra
+- [x] Fotos propias de los cortes
+- [x] Permiso de los cuatro clientes que salen (si es menor, de su papá o mamá)
+- [ ] Cambiar la portada por una foto propia
+- [ ] Confirmar que el viernes también es de 9:00 AM a 7:30 PM
+- [ ] Confirmar con Marvin qué barbas hace
 - [x] Mensaje en Android: abre la app, también desde Instagram
 - [ ] Probar en Android: idioma, copiar y llamada
 - [ ] Probar en un iPhone: idioma, mensaje, copiar y llamada

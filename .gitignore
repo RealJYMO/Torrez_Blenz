@@ -1,5 +1,5 @@
-# Originales de Gemini: el sitio usa las copias .jpg
-img/*-original.jpeg
+# Originales sin recortar: el sitio usa las copias .jpg
+img/*-original.*
 
 # Notas internas
 *guía del sitio.txt
